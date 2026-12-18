@@ -25,7 +25,7 @@ export default function Contact() {
       <section className="pb-28 md:pb-44" aria-label="Enquiry form">
         <div className="wrap grid gap-y-20 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-7"><EnquiryForm services={services.map(({ slug, name }) => ({ slug, name }))} /></div>
-          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block"><Figure photo="arch" sizes="32vw" className="aspect-[3/4]" position="40% 50%" zoom={1.2} /></div>
+          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block"><Figure photo="arch" sizes="32vw" className="aspect-[3/4]" /></div>
         </div>
       </section>
       <section className="section bg-bone">

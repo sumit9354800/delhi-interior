@@ -10,7 +10,7 @@ export function Intro() {
         <h2 data-split="" className="text-statement md:ml-[8.333%] md:max-w-[38ch]"><Rich text={home.intro.statement} /></h2>
         <div className="mt-20 grid grid-cols-12 gap-y-14 md:mt-32 md:gap-x-10">
           <div className="col-span-9 md:col-span-4 md:mt-56">
-            <Figure photo="materials" sizes="(min-width: 768px) 32vw, 72vw" className="aspect-[5/6]" position="58% 60%" zoom={1.15} caption="Travertine, walnut, oak, brass" />
+            <Figure photo="materials" sizes="(min-width: 768px) 32vw, 72vw" className="aspect-[5/6]" caption="Travertine, walnut, oak, brass" />
           </div>
           <div className="col-span-12 md:col-span-7 md:col-start-6">
             <Figure photo="arch" sizes="(min-width: 768px) 56vw, 100vw" className="aspect-[4/5] md:aspect-[6/7]" />

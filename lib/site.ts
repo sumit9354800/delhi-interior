@@ -6,7 +6,7 @@ import type { PhotoKey } from "./photos";
  * page titles, WhatsApp messages, share image, browser icon and schema.
  */
 export const site = {
-  name: "Delhi Interior Designer", // TODO: replace with the registered studio name
+  name: "Company Name", // TODO: replace with the registered studio name
   industry: "Interior Design & Home Interiors",
   locality: "Rohini",
   region: "Delhi",
@@ -365,7 +365,7 @@ export const projects: Project[] = [
   { slug: "working-library", title: "The Working Library", category: "Complete Home", concept: true,
     summary: "A wall of lit oak shelving behind a desk drawn for the room. Books above, paperwork below, nothing left on the floor.",
     details: "Closed cabinets at the base hide printers and files. The desk faces into the room, with daylight from the side to avoid glare.",
-    materials: ["Oak", "Walnut", "Shelf lighting"], photos: ["study"] },
+    materials: ["Oak", "Walnut", "Shelf lighting"], photos: ["study", "office"] },
   { slug: "plaster-arch", title: "The Plaster Arch", category: "Complete Home", concept: true,
     summary: "A passage treated as a room in its own right: one arch, one ledge, and daylight arriving from the side.",
     details: "The thickened opening frames the view from the entrance and gives a narrow plan a sense of arrival.",

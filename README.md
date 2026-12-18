@@ -5,7 +5,7 @@ Next.js 15 (App Router), React 19, TypeScript 5, Tailwind CSS 3, GSAP, Lenis and
 ## Before you publish
 
 1. **Studio name:** change `name` at the top of `lib/site.ts`. The logo, monogram, page titles, WhatsApp messages, share image, browser icon and schema all update from it.
-2. **Photographs:** every image is a computer-generated placeholder, not a real project. See [Photos](#photos).
+2. **Photographs:** every image is an AI-generated concept image, not a photo of a completed project. See [Photos](#photos).
 3. **Projects:** the nine entries in `lib/site.ts` describe the placeholders and are tagged "concept" on the site. Replace them with real ones and set `concept: false`.
 4. **Process and promises:** read through the services, process and FAQ text in `lib/site.ts` and change anything that doesn't match how the studio works.
 5. **Website address:** set `NEXT_PUBLIC_SITE_URL`.
@@ -31,6 +31,16 @@ npm start        # serve the production build
 6. Submit `https://www.yourstudio.in/sitemap.xml` in Google Search Console.
 
 Locally, copy `.env.example` to `.env.local`. If the variable is missing, Vercel's own production address is used.
+
+## Apply an update zip
+
+Updates come as a `site-update.zip` file. Save it in your Downloads folder, open a terminal in this project folder and run:
+
+```bash
+npm run update
+```
+
+The newest `site-update*.zip` in Downloads is applied automatically, and `npm install` runs if needed.
 
 ## Edit content
 
