@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-linen font-sans text-[1rem] leading-[1.75] text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3, h4 { @apply font-serif font-light; text-wrap: balance; }
+  em { @apply font-serif italic; }
+  p { text-wrap: pretty; }
+  ::selection { background: #a8804f; color: #fbf8f3; }
+  :focus-visible { outline: 2px solid #7a5a33; outline-offset: 4px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #c9a679; }
+  [id] { scroll-margin-top: 6rem; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1760px] px-5 md:px-10 xl:px-16; }
+  .label { @apply text-[0.6875rem] font-medium uppercase leading-[1.6] tracking-label; }
+  .section { @apply py-24 md:py-36 xl:py-48; }
+  .lede { @apply max-w-[34rem] text-[1.0625rem] leading-[1.8] text-ink/80; }
+
+  /* underline that draws in on hover */
+  .draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .draw:hover, .group:hover .draw, .group:focus-visible .draw, .draw[aria-current="page"] { background-size: 100% 1px; }
+
+  .field { @apply w-full rounded-none border-0 border-b border-ink/60 bg-transparent px-0 py-3 text-[1.0625rem] text-ink transition-colors duration-500 placeholder:text-ink/60 focus:border-bronze-deep focus:outline-none; }
+  .field:focus-visible { box-shadow: 0 1px 0 0 #7a5a33; }
+  .field[aria-invalid="true"] { @apply border-[#9b3322]; }
+  select.field { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none' stroke='%231c1a17'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center; padding-right: 1.75rem; }
+}
+
+/* Film grain: one fixed, static tile. Never animated, never interactive. */
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.03;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------------------------------------------------------------- motion
+   html.motion is set by the inline script in app/layout.tsx only when the
+   visitor allows motion. Without it (no JS, reduced motion) nothing is hidden. */
+.motion [data-split] { opacity: 0; }
+.motion [data-fade] { opacity: 0; }
+.motion [data-wipe] { clip-path: inset(100% 0 0 0); }
+.split-line-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; padding-right: 0.06em; margin-right: -0.06em; }
+[data-wipe] { overflow: hidden; }
+.motion [data-parallax] { will-change: transform; }
+
+@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+.motion .kenburns { animation: kenburns 14s cubic-bezier(0.16, 0.6, 0.3, 1) both; }
+
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+.motion .marquee { animation: marquee 70s linear infinite; }
+.marquee-root:hover .marquee, .marquee-root:focus-within .marquee { animation-play-state: paused; }
+
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.motion .cue { animation: cue 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+/* Preloader: pure CSS, so it never waits for JavaScript to go away. */
+#preloader { display: none; }
+.preload #preloader { display: flex; animation: pre-out 0.5s cubic-bezier(0.76, 0, 0.24, 1) 1s forwards; }
+.preload #preloader .bar { animation: pre-bar 1s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes pre-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pre-out { to { transform: translate3d(0, -100%, 0); visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (hover: hover) and (pointer: fine) { .motion [data-cursor] { cursor: none; } }
