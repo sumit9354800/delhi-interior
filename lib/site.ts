@@ -6,7 +6,7 @@ import type { PhotoKey } from "./photos";
  * page titles, WhatsApp messages, share image, browser icon and schema.
  */
 export const site = {
-  name: "Company Name", // TODO: replace with the registered studio name
+  name: "Delhi interior Designer", // TODO: replace with the registered studio name
   industry: "Interior Design & Home Interiors",
   locality: "Rohini",
   region: "Delhi",
